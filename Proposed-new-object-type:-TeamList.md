@@ -9,23 +9,23 @@ There is also the problem of coupling: logically, a team should just contain a l
 I'd like to insert a new data type between the Team and the Unit levels, called TeamList.  A TeamList would contain:
 
 ## Members:
-- listJSON: the JSON object/string describing the list, in exactly the format we get from Star Wars Clubhouse's tournament files.  This would be the heart of every TeamList, and all operations on a TeamList would first update the listJSON object, and only *then* would other representations of the list be generated or updated.
-- listJuggler: the human-readable text representation of the list, in the newly-updated List Juggler format that includes the faction and ship info for easier parsing.  This field is read-only, because damn is parsing HR text awful.
-- listShips: array, list, or dictionary of fully validated, ready-to-play Unit instances generated from the listJSON.  This would only be built on necessity, but caching it from the Squad Builder through the Squad textbox to the actual game could safe us one initialization step, maybe.
-- pointCost: calculated cost of each ship and all upgrades.  This would actually be a check of our parsing code, as the correct point cost (at least for tournament lists and saved lists) would be saved in the listJSON member already.
-- subLists: (stretch goal) Array of other TeamLists that compose this TeamList.  Useful for Epic games, if we ever get that far; a player could import one or two existing lists to build out their Epic squadron more quickly.
+- **listJSON**: the JSON object/string describing the list, in exactly the format we get from Star Wars Clubhouse's tournament files.  This would be the heart of every TeamList, and all operations on a TeamList would first update the listJSON object, and only *then* would other representations of the list be generated or updated.
+- **listJuggler**: the human-readable text representation of the list, in the newly-updated List Juggler format that includes the faction and ship info for easier parsing.  This field is read-only, because damn is parsing HR text awful.
+- **listShips**: array, list, or dictionary of fully validated, ready-to-play Unit instances generated from the listJSON.  This would only be built on necessity, but caching it from the Squad Builder through the Squad textbox to the actual game could safe us one initialization step, maybe.
+- **pointCost**: calculated cost of each ship and all upgrades.  This would actually be a check of our parsing code, as the correct point cost (at least for tournament lists and saved lists) would be saved in the listJSON member already.
+- **subLists**: (stretch goal) Array of other TeamLists that compose this TeamList.  Useful for Epic games, if we ever get that far; a player could import one or two existing lists to build out their Epic squadron more quickly.
 
 ## Methods:
-- outputJSON: just print or export the TeamList's internal JSON representation to a string, either for display or to place in the copy/paste buffer.
-- inputJSON: read in and parse JSON list text from string.  Contains all validation information, so we don't have duplication (as in the current implementation).
-- outputJuggler: export generated List Juggler human-readable text.  This is analogous to the current toJuggler function, which is called every time the list selection page updates or switches between tournament and local lists.  So it will of course check if the list is "dirty" and only generate a new string if necessary; the current code regenerates the entire list every time it is called, and is called hundreds of times a second at least.
-- inputJuggler: rather than attempting to validate human-readable lists while ingesting them, as the current code does, this method will construct a JSON object from the string it receives and then pass that object to inputJSON, simplifying the code by about 40%.
-- inputOldJuggler: a utility function to read and convert older stored lists into the new format; called by inputJuggler as necessary.
-- computeScore: calculate the list's score based on all equipped and included upgrades and abilities.
-- outputLocal: wrap listJSON for saving in the client's local storage (basically for backwards compatibility).
-- inputLocal: unwrap locally stored JSON and parse through inputJSON().
-- toASCII: functionality used by Teams but really only applicable to a TeamList.
-- toKey: same; used for wrapping a list for local storage (and for unique identification when deleting).
+- **outputJSON**: just print or export the TeamList's internal JSON representation to a string, either for display or to place in the copy/paste buffer.
+- **inputJSON**: read in and parse JSON list text from string.  Contains all validation information, so we don't have duplication (as in the current implementation).
+- **outputJuggler**: export generated List Juggler human-readable text.  This is analogous to the current toJuggler function, which is called every time the list selection page updates or switches between tournament and local lists.  So it will of course check if the list is "dirty" and only generate a new string if necessary; the current code regenerates the entire list every time it is called, and is called hundreds of times a second at least.
+- **inputJuggler**: rather than attempting to validate human-readable lists while ingesting them, as the current code does, this method will construct a JSON object from the string it receives and then pass that object to inputJSON, simplifying the code by about 40%.
+- **inputOldJuggler**: a utility function to read and convert older stored lists into the new format; called by inputJuggler as necessary.
+- **computeScore**: calculate the list's score based on all equipped and included upgrades and abilities.
+- **outputLocal**: wrap listJSON for saving in the client's local storage (basically for backwards compatibility).
+- **inputLocal**: unwrap locally stored JSON and parse through inputJSON().
+- **toASCII**: functionality used by Teams but really only applicable to a TeamList.
+- **toKey**: same; used for wrapping a list for local storage (and for unique identification when deleting).
 
 # Justification
 
