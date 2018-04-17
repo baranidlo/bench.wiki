@@ -1,3 +1,5 @@
+**_NOTE: THIS INFORMATION IS SUBJECT TO CHANGE IN THE NEAR FUTURE AS FINAL IMPLEMENTATION IS CONSOLIDATED_**
+
 # Problems: Inefficiency and Tight Coupling
 
 Currently the Team objects act as the interpreters and storage for all lists - imported from tournament data, built by players, stored on client browsers, or pasted into the squad textboxes - but are constantly parsing and re-parsing lists to and from "plain text" (List Juggler format).  This despite the fact that A)xws-spec JSON is a far more accessible text-based format, and B) the List Juggler format used by Bench is incapable of parsing some fairly common new pilots (especially dual-faction pilots) correctly.  The Team objects also pull multiple duties as they have to parse list data, hold temporary squadrons prior to storing them, and actually record team stats over the course of a game - this is why there are at least three different Team objects instantiated every time the page loads.
